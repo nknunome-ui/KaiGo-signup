@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KaiGo — 1か月無料体験・導入のご相談</title>
+<title>KaiGo — 1か月無料体験のお申し込み</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -187,6 +187,31 @@
     margin-top: 14px;
   }
   .mail-fallback a { color: var(--text-sub); }
+
+  /* 申し込みフォーム */
+  .form { display: flex; flex-direction: column; gap: 14px; margin-bottom: 8px; }
+  .form-title { font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .field .req { color: var(--red); font-size: 11px; margin-left: 6px; font-weight: 700; }
+  .field .opt { color: var(--text-light); font-size: 11px; margin-left: 6px; font-weight: 500; }
+  .field input, .field select, .field textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 16px; font-family: inherit; color: var(--text); background: #fff; outline: none;
+  }
+  .field textarea { resize: vertical; min-height: 84px; line-height: 1.6; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,.15); }
+  .field .hint { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+  .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+  .agree input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: var(--green); }
+  .agree a { color: var(--green-dark); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-error { display: none; background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; font-size: 13px; border-radius: 10px; padding: 10px 12px; line-height: 1.6; }
+  .btn-mail[disabled] { opacity: .6; cursor: default; transform: none; }
+  .done { display: none; text-align: center; padding: 8px 0; }
+  .done-icon { width: 64px; height: 64px; border-radius: 50%; background: var(--green-light); color: var(--green-dark); font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .done h2 { font-size: 22px; margin-bottom: 10px; }
+  .done p { font-size: 14px; color: var(--text-sub); line-height: 1.8; text-align: left; }
+  .done ol { text-align: left; font-size: 14px; color: var(--text-sub); line-height: 1.8; margin: 12px 0 0 20px; }
 </style>
 </head>
 <body>
@@ -202,7 +227,7 @@
     <div class="trial-badge">🎁 まずは1か月 無料</div>
     <h1 class="card-title">KaiGoの無料体験・導入のご相談</h1>
     <p class="card-sub">
-      メールでご相談いただくと、運営から施設の管理者用の登録リンクをお送りします。
+      下のフォームからお申し込みいただくと、運営から施設の管理者用の登録リンクをメールでお送りします（通常1営業日以内）。
       登録した日から30日間、スタッフ10人まで、すべての機能を無料でお使いいただけます。
       体験中の料金はかからず、自動で契約になることもありません。
     </p>
@@ -215,27 +240,90 @@
       <div class="benefit-item"><span class="benefit-check">✓</span>料金はスタッフ5人まで月額5,000円（税別）から</div>
     </div>
 
-    <div class="guide">
-      <div class="guide-title">お問い合わせの際は、以下をお書き添えください</div>
-      <ul class="guide-list">
-        <li>施設名</li>
-        <li>ご担当者のお名前</li>
-        <li>外国人スタッフのおおよその人数</li>
-        <li>ご連絡先（お電話番号など）</li>
-        <li>無料体験のご希望の有無</li>
-        <li>ご相談内容（任意）</li>
-      </ul>
-    </div>
-
-    <a class="btn-mail" href="mailto:kai@flavor-hotaru.jp?subject=KaiGo無料体験・導入のご相談&body=施設名：%0D%0Aご担当者のお名前：%0D%0A外国人スタッフの人数：%0D%0Aご連絡先：%0D%0A無料体験の希望：あり%0D%0Aご相談内容：%0D%0A">
-      メールで無料体験を申し込む →
-    </a>
+    <form class="form" id="trial-form" novalidate>
+      <div class="form-title">無料体験のお申し込み</div>
+      <div class="field"><label for="f-facility">施設名<span class="req">必須</span></label>
+        <input id="f-facility" name="facilityName" maxlength="80" autocomplete="organization" required placeholder="例：さくら介護施設"></div>
+      <div class="field"><label for="f-name">ご担当者のお名前<span class="req">必須</span></label>
+        <input id="f-name" name="contactName" maxlength="40" autocomplete="name" required placeholder="例：山本 花子"></div>
+      <div class="field"><label for="f-email">メールアドレス<span class="req">必須</span></label>
+        <input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" required placeholder="例：yamamoto@example.jp">
+        <div class="hint">登録リンクをこのアドレスにお送りします。管理者のログインにも使います。</div></div>
+      <div class="field"><label for="f-phone">電話番号<span class="opt">任意</span></label>
+        <input id="f-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="例：03-1234-5678"></div>
+      <div class="field"><label for="f-staff">外国人スタッフの人数<span class="req">必須</span></label>
+        <select id="f-staff" name="staffCount" required>
+          <option value="">選んでください</option>
+          <option>1〜5人</option><option>6〜10人</option><option>11人以上</option><option>まだ決まっていない</option>
+        </select></div>
+      <div class="field"><label for="f-msg">ご質問・ご相談<span class="opt">任意</span></label>
+        <textarea id="f-msg" name="message" maxlength="1000" placeholder="スタッフの国籍、使い方のご質問など"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">ウェブサイト</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+      <label class="agree"><input type="checkbox" id="f-agree" name="agree"><span><a href="https://kai-go-lp.vercel.app/legal/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意して申し込む</span></label>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <button class="btn-mail" type="submit" id="submit-btn">無料体験を申し込む →</button>
+    </form>
     <p class="mail-fallback">
-      ボタンが動作しない場合は、<a href="mailto:kai@flavor-hotaru.jp">kai@flavor-hotaru.jp</a> まで直接ご連絡ください
+      お申し込みの前に相談したい方は、<a href="mailto:kai@flavor-hotaru.jp?subject=KaiGo導入のご相談">kai@flavor-hotaru.jp</a> までメールでもご連絡いただけます
     </p>
+
+    <div class="done" id="done" role="status">
+      <div class="done-icon">✓</div>
+      <h2>お申し込みを受け付けました</h2>
+      <p>ありがとうございます。内容を確認して、<b id="done-email"></b> に施設の管理者用の登録リンクをお送りします。</p>
+      <ol>
+        <li>通常1営業日以内に、運営からメールが届きます</li>
+        <li>メールの登録リンクから、管理者アカウントを作ります</li>
+        <li>登録した日から30日間、無料でお使いいただけます</li>
+      </ol>
+      <p style="margin-top:12px;font-size:12px;color:var(--text-light)">メールが届かないときは、迷惑メールのフォルダもご確認ください。それでも届かない場合は kai@flavor-hotaru.jp までご連絡ください。</p>
+    </div>
 
   </div>
 </main>
 
+<script>
+(function () {
+  var API = "https://kaigolearning-app.vercel.app/api/signup";
+  var form = document.getElementById("trial-form");
+  var err = document.getElementById("form-error");
+  var btn = document.getElementById("submit-btn");
+  function showError(msg, el) {
+    err.textContent = msg; err.style.display = "block";
+    if (el) el.focus();
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.style.display = "none";
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var data = {
+      kind: "trial_request",
+      facilityName: v("f-facility"), contactName: v("f-name"), email: v("f-email"),
+      phone: v("f-phone"), staffCount: v("f-staff"), message: v("f-msg"), website: v("f-web"),
+      agree: document.getElementById("f-agree").checked
+    };
+    if (!data.facilityName) return showError("施設名を入力してください", document.getElementById("f-facility"));
+    if (!data.contactName) return showError("ご担当者のお名前を入力してください", document.getElementById("f-name"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) return showError("メールアドレスを正しく入力してください", document.getElementById("f-email"));
+    if (!data.staffCount) return showError("外国人スタッフの人数を選んでください", document.getElementById("f-staff"));
+    if (!data.agree) return showError("プライバシーポリシーへの同意にチェックを入れてください", document.getElementById("f-agree"));
+    btn.disabled = true; btn.textContent = "送信中…";
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { ok: r.ok, b: b }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error(x.b.error || "送信できませんでした");
+        document.getElementById("done-email").textContent = data.email;
+        form.style.display = "none";
+        document.querySelector(".mail-fallback").style.display = "none";
+        document.getElementById("done").style.display = "block";
+        document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "center" });
+      })
+      .catch(function (e2) {
+        showError((e2 && e2.message && e2.message !== "Failed to fetch" ? e2.message : "送信できませんでした。通信を確かめて、もう一度お試しください。") + "（解決しない場合は kai@flavor-hotaru.jp へご連絡ください）");
+        btn.disabled = false; btn.textContent = "無料体験を申し込む →";
+      });
+  });
+})();
+</script>
 </body>
 </html>
